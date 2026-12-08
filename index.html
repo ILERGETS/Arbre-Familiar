@@ -960,13 +960,6 @@ function ajustaLinies() {
 }
 function tancaCerca() { resultats.hidden = true; cerca.value = ""; }
 function tancaFitxa() { fitxa.hidden = true; fitxa.textContent = ""; }
-function textEstat(persona) {
-  const dona = persona.sexe !== "M";
-  if (persona.estil === "viu") return dona ? t("viva") : t("viu");
-  if (persona.estil === "repas") return dona ? t("morta_repas") : t("mort_repas");
-  if (persona.estil === "fantasma") return t("sense_dades");
-  return dona ? t("morta_conf") : t("mort_conf");
-}
 function personaDeCaixa(id) {
   const caixa = caixaDe(id);
   if (!caixa) return null;
@@ -1013,10 +1006,6 @@ function obreFitxa(id) {
   const nom = document.createElement("h2");
   nom.textContent = ((persona.nom || "") + " " + (persona.cog || "")).trim();
   fitxa.appendChild(nom);
-  const estat = document.createElement("p");
-  estat.className = "estat";
-  estat.textContent = textEstat(persona);
-  fitxa.appendChild(estat);
   if (persona.dubte) {
     const dubte = document.createElement("p");
     dubte.className = "dubte";
@@ -1030,9 +1019,6 @@ function obreFitxa(id) {
   }
   if (persona.estil !== "fantasma") {
     fitxa.appendChild(liniaFet(t("naixement"), persona.naix, persona.lloc_naix));
-    if (persona.estil !== "viu" || persona.def || persona.lloc_def) {
-      fitxa.appendChild(liniaFet(t("defuncio"), persona.def, persona.lloc_def));
-    }
   }
   const casa = document.createElement("p");
   casa.textContent = tf("branca_de", { nom: etiqueta(persona.casa || branca) });
@@ -1861,9 +1847,6 @@ function imprimirFitxa(id) {
   const nom = document.createElement("h2");
   nom.textContent = ((persona.nom || "") + " " + (persona.cog || "")).trim();
   article.appendChild(nom);
-  const estat = document.createElement("p");
-  estat.textContent = textEstat(persona);
-  article.appendChild(estat);
   if (persona.dubte) {
     const dubte = document.createElement("p");
     dubte.textContent = persona.dubte;
@@ -1876,9 +1859,6 @@ function imprimirFitxa(id) {
   }
   if (persona.estil !== "fantasma") {
     article.appendChild(liniaFet(t("naixement"), persona.naix, persona.lloc_naix));
-    if (persona.estil !== "viu" || persona.def || persona.lloc_def) {
-      article.appendChild(liniaFet(t("defuncio"), persona.def, persona.lloc_def));
-    }
   }
   const casa = document.createElement("p");
   casa.textContent = tf("branca_de", { nom: persona.casa || branca });
