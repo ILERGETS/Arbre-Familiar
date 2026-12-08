@@ -827,6 +827,11 @@ function obreFitxa(id) {
     fitxa.appendChild(boto);
   }
 }
+// El diminutiu només es posa davant si el nom no el porta ja («IA (Rosa Ma)» no esdevé «IA (IA (Rosa Ma))»).
+function nomAmbDim(dim, nom) {
+  if (!dim || nom.indexOf(dim) === 0) return nom;
+  return dim + " (" + nom + ")";
+}
 function blocDocs(persona) {
   if (!persona.docs || !persona.docs.length) return;
   const titol3 = document.createElement("h3");
@@ -975,7 +980,7 @@ function caixaEl(caixa) {
   el.style.top = caixa.y + "px";
   el.style.width = caixa.w + "px";
   el.style.height = caixa.h + "px";
-  const nomLinia = caixa.dim ? (caixa.dim + " (" + caixa.nom + ")") : caixa.nom;
+  const nomLinia = nomAmbDim(caixa.dim, caixa.nom);
   const tambeText = textTambe(caixa.altres);
   el.title = nomLinia + " " + caixa.cog + " — " + textDates(caixa) + (tambeText ? "\n" + tambeText : "");
   if (caixa.franges.length) {
@@ -1139,7 +1144,7 @@ let filtreBranca = "";
 let filtreEstat = "";
 
 function textNom(persona) {
-  return ((persona.dim ? persona.dim + " (" + persona.nom + ")" : persona.nom) + " " + persona.cog).trim();
+  return (nomAmbDim(persona.dim, persona.nom) + " " + persona.cog).trim();
 }
 function textFila(persona) {
   const trossos = [];
@@ -1676,7 +1681,7 @@ function imprimirFitxa(id) {
   article.appendChild(peuFitxa);
   impressio.appendChild(article);
   estilPagines([]);
-  const nomCurt = ((persona.dim ? persona.dim + " (" + (persona.nom || "") + ")" : (persona.nom || "")) + " " + (persona.cog || "")).trim();
+  const nomCurt = (nomAmbDim(persona.dim, persona.nom || "") + " " + (persona.cog || "")).trim();
   llança(tf("fitxa_fitxer", { nom: nomCurt, versio: DADES.versio }));
 }
 
