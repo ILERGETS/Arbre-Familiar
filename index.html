@@ -2742,7 +2742,11 @@ document.addEventListener("keydown", (e) => {
     cerca.focus();
     return;
   }
-  if (e.key === "Escape") { tancaFitxa(); tancaCerca(); }
+  if (e.key === "Escape") {
+    const estavaOberta = !fitxa.hidden || !resultats.hidden;
+    tancaFitxa(); tancaCerca();
+    if (!estavaOberta) { amagaMarcador(); desa(); }
+  }
 });
 document.addEventListener("pointerdown", (e) => {
   if (!resultats.hidden && e.target !== cerca && !resultats.contains(e.target)) resultats.hidden = true;
@@ -2802,7 +2806,12 @@ function deixaDit(e) {
   const info = arrossegant;
   arrossegant = null;
   vista.classList.remove("agafa");
-  if (info && !info.mogut && info.caixa) triaPersona(info.caixa.dataset.id);
+  if (info && !info.mogut && info.caixa) {
+    const id = info.caixa.dataset.id;
+    if (id === seleccio) { amagaMarcador(); desa(); }
+    else triaPersona(id);
+  }
+  else if (info && !info.mogut) { amagaMarcador(); desa(); }
   else desa();
 }
 vista.addEventListener("pointerup", deixaDit);
